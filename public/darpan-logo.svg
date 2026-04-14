@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+  <defs>
+    <linearGradient id="mirrorGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06B6D4;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="reflectGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0.05" />
+    </linearGradient>
+  </defs>
+
+  <!-- Outer circle (mirror frame) -->
+  <circle cx="100" cy="100" r="92" fill="none" stroke="url(#mirrorGrad)" stroke-width="4" />
+  <circle cx="100" cy="100" r="82" fill="#0F172A" />
+
+  <!-- KPI bars (upper half - actual metrics) -->
+  <rect x="52" y="68" width="16" height="32" rx="3" fill="url(#barGrad)" />
+  <rect x="76" y="52" width="16" height="48" rx="3" fill="url(#barGrad)" />
+  <rect x="100" y="40" width="16" height="60" rx="3" fill="url(#barGrad)" />
+  <rect x="124" y="56" width="16" height="44" rx="3" fill="url(#barGrad)" />
+
+  <!-- Mirror line / reflection axis -->
+  <line x1="40" y1="105" x2="160" y2="105" stroke="#06B6D4" stroke-width="2" stroke-dasharray="4,3" opacity="0.7" />
+
+  <!-- Reflected bars (lower half - dimmed mirror image) -->
+  <rect x="52" y="110" width="16" height="24" rx="3" fill="url(#reflectGrad)" />
+  <rect x="76" y="110" width="16" height="36" rx="3" fill="url(#reflectGrad)" />
+  <rect x="100" y="110" width="16" height="45" rx="3" fill="url(#reflectGrad)" />
+  <rect x="124" y="110" width="16" height="33" rx="3" fill="url(#reflectGrad)" />
+
+  <!-- Trend line over bars -->
+  <polyline points="60,72 84,55 108,43 132,59" fill="none" stroke="#F59E0B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="60" cy="72" r="3" fill="#F59E0B" />
+  <circle cx="84" cy="55" r="3" fill="#F59E0B" />
+  <circle cx="108" cy="43" r="3" fill="#F59E0B" />
+  <circle cx="132" cy="59" r="3" fill="#F59E0B" />
+</svg>

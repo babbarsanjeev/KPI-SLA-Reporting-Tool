@@ -1,0 +1,174 @@
+{
+  "dcM20BC": {
+    "name": "DC-M20BC",
+    "description": "Dutch Caribbean - M20 Bill Cycle",
+    "data": [
+      {
+        "month": "2025-09",
+        "monthLabel": "Sep 2025",
+        "accountsInvoiced": 120544,
+        "accountsFirstIteration": 120500,
+        "numberOfIterations": 2,
+        "numberOfRejects": 44,
+        "rejectDeliveryDate": "2025-09-25",
+        "successRate": 100
+      },
+      {
+        "month": "2025-10",
+        "monthLabel": "Oct 2025",
+        "accountsInvoiced": 121092,
+        "accountsFirstIteration": 121047,
+        "numberOfIterations": 2,
+        "numberOfRejects": 45,
+        "rejectDeliveryDate": "2025-10-24",
+        "successRate": 100
+      },
+      {
+        "month": "2025-11",
+        "monthLabel": "Nov 2025",
+        "accountsInvoiced": 115572,
+        "accountsFirstIteration": 115520,
+        "numberOfIterations": 2,
+        "numberOfRejects": 52,
+        "rejectDeliveryDate": "2025-11-25",
+        "successRate": 100
+      },
+      {
+        "month": "2025-12",
+        "monthLabel": "Dec 2025",
+        "accountsInvoiced": 122409,
+        "accountsFirstIteration": 122360,
+        "numberOfIterations": 2,
+        "numberOfRejects": 49,
+        "rejectDeliveryDate": "2025-12-23",
+        "successRate": 100
+      },
+      {
+        "month": "2026-01",
+        "monthLabel": "Jan 2026",
+        "accountsInvoiced": 108390,
+        "accountsFirstIteration": 108345,
+        "numberOfIterations": 2,
+        "numberOfRejects": 45,
+        "rejectDeliveryDate": "2026-01-24",
+        "successRate": 100
+      },
+      {
+        "month": "2026-02",
+        "monthLabel": "Feb 2026",
+        "accountsInvoiced": 113053,
+        "accountsFirstIteration": 113040,
+        "numberOfIterations": 2,
+        "numberOfRejects": 13,
+        "rejectDeliveryDate": "2026-01-26",
+        "successRate": 100
+      },
+      {
+        "month": "2026-03",
+        "monthLabel": "Mar 2026",
+        "accountsInvoiced": 113941,
+        "accountsFirstIteration": 113913,
+        "numberOfIterations": 2,
+        "numberOfRejects": 28,
+        "rejectDeliveryDate": "2026-03-24",
+        "successRate": 100
+      },
+      {
+        "month": "2026-04",
+        "monthLabel": "Apr 2026",
+        "accountsInvoiced": 0,
+        "accountsFirstIteration": 0,
+        "numberOfIterations": 0,
+        "numberOfRejects": 0,
+        "rejectDeliveryDate": "2026-04-01",
+        "successRate": 100
+      }
+    ]
+  },
+  "anuM01BC": {
+    "name": "ANU-M01BC",
+    "description": "Antigua - M01 Bill Cycle",
+    "data": [
+      {
+        "month": "2025-09",
+        "monthLabel": "Sep 2025",
+        "accountsInvoiced": 5294,
+        "accountsFirstIteration": 5294,
+        "numberOfIterations": 1,
+        "numberOfRejects": 0,
+        "rejectDeliveryDate": "2025-09-01",
+        "successRate": 100
+      },
+      {
+        "month": "2025-10",
+        "monthLabel": "Oct 2025",
+        "accountsInvoiced": 5297,
+        "accountsFirstIteration": 5297,
+        "numberOfIterations": 1,
+        "numberOfRejects": 0,
+        "rejectDeliveryDate": "2025-10-04",
+        "successRate": 100
+      },
+      {
+        "month": "2025-11",
+        "monthLabel": "Nov 2025",
+        "accountsInvoiced": 5311,
+        "accountsFirstIteration": 5311,
+        "numberOfIterations": 2,
+        "numberOfRejects": 1,
+        "rejectDeliveryDate": "2025-11-01",
+        "successRate": 100
+      },
+      {
+        "month": "2025-12",
+        "monthLabel": "Dec 2025",
+        "accountsInvoiced": 5316,
+        "accountsFirstIteration": 5316,
+        "numberOfIterations": 1,
+        "numberOfRejects": 0,
+        "rejectDeliveryDate": "2025-12-01",
+        "successRate": 100
+      },
+      {
+        "month": "2026-01",
+        "monthLabel": "Jan 2026",
+        "accountsInvoiced": 5316,
+        "accountsFirstIteration": 5315,
+        "numberOfIterations": 2,
+        "numberOfRejects": 1,
+        "rejectDeliveryDate": "2026-01-01",
+        "successRate": 100
+      },
+      {
+        "month": "2026-02",
+        "monthLabel": "Feb 2026",
+        "accountsInvoiced": 5325,
+        "accountsFirstIteration": 5325,
+        "numberOfIterations": 1,
+        "numberOfRejects": 0,
+        "rejectDeliveryDate": "2026-02-01",
+        "successRate": 100
+      },
+      {
+        "month": "2026-03",
+        "monthLabel": "Mar 2026",
+        "accountsInvoiced": 5334,
+        "accountsFirstIteration": 5334,
+        "numberOfIterations": 1,
+        "numberOfRejects": 0,
+        "rejectDeliveryDate": "2026-03-01",
+        "successRate": 100
+      },
+      {
+        "month": "2026-04",
+        "monthLabel": "Apr 2026",
+        "accountsInvoiced": 5328,
+        "accountsFirstIteration": 5328,
+        "numberOfIterations": 1,
+        "numberOfRejects": 0,
+        "rejectDeliveryDate": "2026-04-01",
+        "successRate": 100
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+
+ 
+---Payment KPI Dashboard
+ 
+ 
+insert into PAY_KPI_DASH
+select  trunc(sysdate-7),trunc(sysdate-1),count(*) ,0,0,0,0,null
+from uts_cbol_files@ctlg a , uts_cbol_data@ctlg b
+where TRUNC(a.create_dt)  between trunc(sysdate-7) and trunc(sysdate-1)
+and a.file_id = b.file_id  ;
+ 
+commit;
+ 
+drop table tmp_cbol_payment_failure;
+ 
+ 
+create table tmp_cbol_payment_failure as
+select  b.account_no,b.TRANS_AMT,ltrim(b.TRANS_AMT,0) trans_amt1,b.PAYMENT_DATE,b.BMF_TRANS_TYPE
+from uts_cbol_files@ctlg a , uts_cbol_data@ctlg b
+where TRUNC(a.create_dt)  between trunc(sysdate-7) and trunc(sysdate-1)
+and a.file_id = b.file_id  and b.status  != 0
+and b.status_msg in ('Payment failed!','Valid CBS account. check liability redirection rules','Recharge failed!');
+ 
+--- Actual failure
+update PAY_KPI_DASH set FAILURE_CNT=
+(
+select count(*)
+from tmp_cbol_payment_failure t,customer_id_acct_map c
+where t.account_no=c.account_no
+and c.external_id_type=11
+and t.account_no not in
+(
+select t.account_no
+from bmf b,tmp_cbol_payment_failure t
+where b.account_no=t.account_no
+and b.TRANS_AMOUNT=t.TRANS_AMT1
+and b.BMF_TRANS_TYPE=t.BMF_TRANS_TYPE
+and to_char(TRANS_DATE,'YYYYMMDD')=t.PAYMENT_DATE
+))
+where REPORT_RUN_DATE is null;
+commit;
+ 
+update PAY_KPI_DASH set SUCCESS_CNT=TOT_COUNT-FAILURE_CNT
+where REPORT_RUN_DATE is null;
+ 
+update PAY_KPI_DASH set SUCCESS_PER=trunc(SUCCESS_CNT*100/TOT_COUNT,2)
+where REPORT_RUN_DATE is null;
+ 
+update PAY_KPI_DASH set FAIL_PER=trunc(FAILURE_CNT*100/TOT_COUNT,2)
+where REPORT_RUN_DATE is null;
+ 
+ 
+select * from PAY_KPI_DASH order by FROM_DATE desc;--cbol fail
+ 

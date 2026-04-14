@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 130" width="620" height="130">
+  <defs>
+    <linearGradient id="mirrorGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="barGrad2" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" style="stop-color:#10B981;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#06B6D4;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="reflectGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:0.4" />
+      <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:0.05" />
+    </linearGradient>
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#06B6D4;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3B82F6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="tagGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#E2E8F0;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#94A3B8;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#E2E8F0;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+
+  <!-- Icon -->
+  <circle cx="60" cy="65" r="55" fill="none" stroke="url(#mirrorGrad2)" stroke-width="3" />
+  <circle cx="60" cy="65" r="49" fill="#0F172A" />
+
+  <!-- KPI bars upper -->
+  <rect x="30" y="42" width="12" height="22" rx="2" fill="url(#barGrad2)" />
+  <rect x="47" y="32" width="12" height="32" rx="2" fill="url(#barGrad2)" />
+  <rect x="64" y="24" width="12" height="40" rx="2" fill="url(#barGrad2)" />
+  <rect x="81" y="34" width="12" height="30" rx="2" fill="url(#barGrad2)" />
+
+  <!-- Mirror line -->
+  <line x1="22" y1="68" x2="98" y2="68" stroke="#06B6D4" stroke-width="1.5" stroke-dasharray="3,2" opacity="0.7" />
+
+  <!-- Reflected bars -->
+  <rect x="30" y="72" width="12" height="16" rx="2" fill="url(#reflectGrad2)" />
+  <rect x="47" y="72" width="12" height="24" rx="2" fill="url(#reflectGrad2)" />
+  <rect x="64" y="72" width="12" height="30" rx="2" fill="url(#reflectGrad2)" />
+  <rect x="81" y="72" width="12" height="22" rx="2" fill="url(#reflectGrad2)" />
+
+  <!-- Trend line -->
+  <polyline points="36,45 53,35 70,27 87,37" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="36" cy="45" r="2.5" fill="#F59E0B" />
+  <circle cx="53" cy="35" r="2.5" fill="#F59E0B" />
+  <circle cx="70" cy="27" r="2.5" fill="#F59E0B" />
+  <circle cx="87" cy="37" r="2.5" fill="#F59E0B" />
+
+  <!-- Text: DARPAN -->
+  <text x="135" y="60" font-family="Segoe UI, Arial, sans-serif" font-size="48" font-weight="700" letter-spacing="5" fill="url(#textGrad)">DARPAN</text>
+
+  <!-- Accent line separator -->
+  <line x1="137" y1="72" x2="350" y2="72" stroke="url(#mirrorGrad2)" stroke-width="1.5" opacity="0.5" />
+
+  <!-- Tagline -->
+  <text x="137" y="96" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="3" fill="url(#tagGrad)">KPI &amp; SLA PERFORMANCE</text>
+</svg>

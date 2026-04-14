@@ -1,0 +1,71 @@
+---Weekly Payment report For DC
+ 
+SELECT
+  decode (mkv.mkt_code ,  1,  'Curacao' , 2,  'Bonaire' , 7,  'St. Kitts and Nevis', 8,  'Suriname',  9,  'St.Martin (French)',  10,  'St.Martin (French)',  11,  'Saba',  12,  'St. Eustatius',  15,  'Curaçao E-Zonee',  16,  'St.Maarten (Dutch) E-Zone',20, 'ANTIGUA') MKT_CODE,
+  occv.display_Value ENTITY,
+  rccv.display_value SEGMENTATION,
+    ex.external_id ACCOUNT_ID,
+    leg.external_id LEGACY_ACCOUNT_ID,
+    ex.account_no INTERNAL_ACCOUNT_ID,
+    decode(e.account_category, 1, 'Business', 2, 'Residential') ACCOUNT_CATEGORY,
+  a.trans_source ,
+  d.display_Value trans_desc,
+  a.bmf_trans_type ,
+  c.description_text transaction_type,
+  decode (a.pay_method ,  1,  'Check' , 2,  'Credit Card' , 3,  'Direct Debit', 4,  'Debit Card', 5,  'Voucher',  6,  'Cash') pay_method ,
+--  to_char(a.trans_date, 'dd-mm-yyyy') transaction_date,
+--  to_char(a.post_date, 'dd-mm-yyyy') post_date,
+  trunc(a.trans_date) transaction_date,
+  trunc(a.post_date) post_date,
+  h.CURRENCY_CODE,
+  h.SYMBOL ,
+  case when h.SYMBOL ='$' then 'USD'
+         when h.SYMBOL ='XCG' then 'XCG'
+         when h.SYMBOL ='EUR' then 'EUR'
+           end CURRENCY ,
+  (trans_amount / 100) transaction_amount,
+  (distributed_amount / 100) distributed_amount,
+  ((trans_amount-distributed_amount) / 100) undistributed_Amount,
+  a.tracking_id int_pymt_transaction_id,
+  a.bill_order_number ext_pymt_transaction_id,
+  a.trans_submitter submitter,
+  a.action_code ,
+  case when a.action_code ='APP' then 'Already posted payment'
+         when a.action_code ='PEN' then 'Pending payment (A batch payment entry that has not been posted'
+         when a.action_code ='CHG' then 'Payment was modified'
+         when a.action_code ='DEL' then 'Delete the associated payment entry in BMF_BATCH'
+         when a.action_code ='REV' then 'Payment reversal type'
+         when a.action_code ='XFR' then 'Payment transferred to another account'
+    end ACTION_DESCR ,
+  a.micr_bank_id,
+  a.micr_dda_num,
+  a.micr_check_num,
+  a.annotation
+FROM
+  bmf a ,
+  bmf_trans_descr b ,
+  descriptions c ,
+  trans_source_values d,
+  cmf e ,
+  mkt_code_values mkv,
+  customer_id_acct_map ex,
+  currency_locale h,
+  owning_cost_ctr_values occv ,
+  rev_rcv_cost_center_values rccv,
+  (SELECT ciam.external_id, ciam.account_no FROM CUSTOMER_ID_ACCT_MAP ciam , CMF c1 WHERE ciam.account_no = c1.account_no AND ciam.external_id_type = 10069) leg
+WHERE
+   trunc(a.post_date) between '26 JAN 2026' and '01 FEB 2026'-- date need to change
+  AND a.BMF_TRANS_TYPE   =  b.bmf_Trans_type
+    AND b.BMF_TRANS_TYPE   NOT IN (40,41)
+  AND b.DESCRIPTION_CODE = c.description_code AND c.LANGUAGE_CODE = 1
+  AND a.TRANS_SOURCE     = d.trans_source AND d.LANGUAGE_CODE = 1
+  AND a.ACCOUNT_NO       = e.ACCOUNT_NO
+  AND e.MKT_CODE         = mkv.MKT_CODE AND mkv.LANGUAGE_CODE = 1
+  AND e.ACCOUNT_NO       = ex.account_no AND ex.EXTERNAL_ID_TYPE = 11
+  AND e.ACCOUNT_NO       = leg.account_no (+)
+  AND a.CURRENCY_CODE    = h.currency_code
+  AND e.OWNING_COST_CTR  = occv.OWNING_COST_CTR AND occv.LANGUAGE_CODE = 1
+  AND e.REV_RCV_COST_CTR = rccv.REV_RCV_COST_CTR AND rccv.LANGUAGE_CODE = 1
+  AND e.MKT_CODE not   in  ('20')
+ORDER BY  trans_date DESC;
+ 

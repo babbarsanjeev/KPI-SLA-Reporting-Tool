@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>KPI/SLA Reporting Tool - Ready for Review</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            font-size: 24px;
+        }
+        h2 {
+            color: #2c3e50;
+            margin-top: 30px;
+            font-size: 18px;
+            border-left: 4px solid #3498db;
+            padding-left: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background-color: #f5f5f5;
+        }
+        .intro {
+            background-color: #ecf0f1;
+            padding: 15px;
+            border-left: 4px solid #3498db;
+            margin: 20px 0;
+        }
+        .benefits {
+            background-color: #e8f8f5;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .benefits ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .benefits li {
+            margin: 8px 0;
+        }
+        .signature {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+        }
+        .highlight {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .checkmark {
+            color: #27ae60;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <p>Dear Team,</p>
+        
+        <div class="intro">
+            <p>I am pleased to announce the launch of the <strong>KPI/SLA Governance Tool</strong> – a comprehensive tool to track and report on Key Performance Indicators (KPIs) and Service Level Agreements (SLAs) for <strong>LLA</strong> – <span class="highlight">This will be used for all the KPIs, SLAs, OBR and other Reporting purpose, automating the need for manual work.</span></p>
+            
+            <p>This tool provides a <strong>single-page view</strong> of all critical operational metrics, enabling <strong>data-driven decision-making</strong> and <strong>proactive SLA management</strong>.</p>
+        </div>
+
+        <h2>Feature Overview</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Feature</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Dashboard</strong></td>
+                    <td>KPI monitoring with color-coded status indicators (Excellent/Good/Warning/Critical)</td>
+                </tr>
+                <tr>
+                    <td><strong>15 KPIs Tracked</strong></td>
+                    <td>Infrastructure, Incident, Escalation, Outages, Payment, Fallout, Order, Bill Cycle, Recharges, Journaling, RCA, Governance, and more</td>
+                </tr>
+                <tr>
+                    <td><strong>Interactive Charts</strong></td>
+                    <td>Trend analysis, bar charts, pie charts with drill-down capabilities</td>
+                </tr>
+                <tr>
+                    <td><strong>HD Export</strong></td>
+                    <td>Download any chart/visual as HD PNG for presentation</td>
+                </tr>
+                <tr>
+                    <td><strong>Reports Module</strong></td>
+                    <td>Weekly Executive, Monthly Performance, SLA Compliance, and 5 additional report types</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>KPIs Monitored: KPI Monitoring</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 5%; text-align: center;">#</th>
+                    <th style="width: 50%;">KPI</th>
+                    <th style="width: 20%;">SLA Target</th>
+                    <th style="width: 25%;">Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center;">1</td>
+                    <td>System Availability (App & Infra)</td>
+                    <td>99.5%</td>
+                    <td>Infrastructure</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">2</td>
+                    <td>Payment Success Rate</td>
+                    <td>99.5%</td>
+                    <td>Billing</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">3</td>
+                    <td>Order Fallout Rate</td>
+                    <td>&lt;1%</td>
+                    <td>Operations</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">4</td>
+                    <td>Bill Cycle (M20-DC / M01-ANU)</td>
+                    <td>100%</td>
+                    <td>Billing</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">5</td>
+                    <td>Correct Invoices</td>
+                    <td>93%</td>
+                    <td>Billing</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">6</td>
+                    <td>Recharges Processing (DBA & Others)</td>
+                    <td>99.1%</td>
+                    <td>Billing</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">7</td>
+                    <td>Journals Delivery (Preval/DB Reconciliation)</td>
+                    <td>100%</td>
+                    <td>Billing</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">8</td>
+                    <td>NOC/RCS Delivery</td>
+                    <td>100%</td>
+                    <td>Billing</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">9</td>
+                    <td>Incident Escalation on Time</td>
+                    <td>60 minutes</td>
+                    <td>Incident</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">10</td>
+                    <td>Preliminary RCA Delivery</td>
+                    <td>24 hours</td>
+                    <td>Incident</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">11</td>
+                    <td>Final RCA Delivery</td>
+                    <td>7 business days</td>
+                    <td>Incident</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">12</td>
+                    <td>App Config Mgmt (PCAT)</td>
+                    <td>90%</td>
+                    <td>Operations</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">13</td>
+                    <td>CBOL Channel (Bank-wise Payment)</td>
+                    <td>99.5%</td>
+                    <td>Billing</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">14</td>
+                    <td>Collection (RECON)</td>
+                    <td>100%</td>
+                    <td>Billing</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center;">15</td>
+                    <td>Governance (Report on Time)</td>
+                    <td>10 minutes</td>
+                    <td>Governance</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Technical Architecture</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Component</th>
+                    <th>Technology</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Frontend</strong></td>
+                    <td>Next.js 14, React 18, TypeScript, Tailwind CSS</td>
+                </tr>
+                <tr>
+                    <td><strong>Backend</strong></td>
+                    <td>Next.js API Routes (Serverless)</td>
+                </tr>
+                <tr>
+                    <td><strong>Database</strong></td>
+                    <td>Oracle 19c (DC-PROD-CUST, DC-PROD-CTLG)</td>
+                </tr>
+                <tr>
+                    <td><strong>Visualization</strong></td>
+                    <td>Recharts (Interactive charts)</td>
+                </tr>
+                <tr>
+                    <td><strong>Performance</strong></td>
+                    <td>&lt;3 sec query response, &lt;5 sec dashboard load</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="benefits">
+            <h2 style="margin-top: 0; border: none; padding-left: 0;">Key Benefits</h2>
+            <ul>
+                <li><span class="checkmark">✅</span> <strong>Time Savings:</strong> Eliminates ~10 hours/week of manual Excel consolidation</li>
+                <li><span class="checkmark">✅</span> <strong>Real-Time Monitoring:</strong> Auto-refresh every 5 minutes from production databases</li>
+                <li><span class="checkmark">✅</span> <strong>Single Source of Truth:</strong> No more data reconciliation or version control issues</li>
+                <li><span class="checkmark">✅</span> <strong>Executive-Ready Reports:</strong> HD charts, CSV export, print/PDF formats</li>
+                <li><span class="checkmark">✅</span> <strong>Proactive Alerts:</strong> Color-coded indicators for KPIs requiring attention</li>
+                <li><span class="checkmark">✅</span> <strong>Scalable:</strong> Easy to add new KPIs, markets, or business units</li>
+            </ul>
+        </div>
+
+        <h2>Access & Next Steps</h2>
+        <table>
+            <tbody>
+                <tr>
+                    <td style="width: 30%;"><strong>Tool Access:</strong></td>
+                    <td><a href="http://localhost:3000">http://localhost:3000</a></td>
+                </tr>
+                <tr>
+                    <td><strong>Status:</strong></td>
+                    <td><span class="checkmark">✅</span> Fully functional and tested</td>
+                </tr>
+                <tr>
+                    <td><strong>Documentation:</strong></td>
+                    <td>Complete technical and user guides available</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Request for Review</h2>
+        <p>I would like to schedule a <strong>30-minute demo</strong> to:</p>
+        <ol>
+            <li>Walk through the dashboard and key features</li>
+            <li>Demonstrate report generation and export capabilities</li>
+            <li>Discuss any customization requirements</li>
+            <li>Address questions and define go-live timeline</li>
+        </ol>
+        <p><strong>Please let me know your availability for a demo session.</strong></p>
+
+        <h2>Questions for Discussion</h2>
+        <ul>
+            <li>Are the 15 KPIs sufficient, or should additional metrics be added?</li>
+            <li>Do the SLA targets align with current business expectations?</li>
+            <li>What are the user access requirements (read-only vs. edit permissions)?</li>
+            <li>What is the preferred timeline for production deployment?</li>
+            <li>Are there any integration requirements with existing systems?</li>
+        </ul>
+
+        <p style="margin-top: 30px;">For any queries, please feel free to reach out.</p>
+
+        <div class="signature">
+            <p>Best regards,</p>
+            <p><strong>Sanjeev Babbar</strong><br>
+            Digital COE Gen AI Team - Amdocs<br>
+            <a href="mailto:your.email@amdocs.com">your.email@amdocs.com</a> | [Your Phone]</p>
+        </div>
+
+        <p style="margin-top: 20px; padding-top: 20px; border-top: 1px solid #ddd; color: #666; font-size: 12px;">
+            <strong>Attachments:</strong> Dashboard Screenshot, Sample Executive Report, Technical Architecture Diagram
+        </p>
+    </div>
+</body>
+</html>

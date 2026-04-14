@@ -1,0 +1,13 @@
+
+ 
+ 
+select * from M20_DC_BILL_KPI;
+1142-AMD Billing Execution
+1119-Pre Bill AMD
+1141-Pre Bill LLA
+
+select * from M01_ANU_BILL_KPI;
+
+1182-AMD Billing Execution
+1180-Pre Bill AMD
+1181-Pre Bill LLA

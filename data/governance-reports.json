@@ -1,0 +1,108 @@
+[
+  {
+    "id": "RPT-001",
+    "reportName": "Weekly Executive Report - MGS",
+    "description": "Summary of all MGS activities for week",
+    "frequency": "weekly",
+    "expectedDeliveryDay": "Monday",
+    "expectedDeliveryTime": "09:00",
+    "category": "governance",
+    "owner": "Sanjeev Babbar",
+    "recipients": [
+      "management@lla.com"
+    ],
+    "status": "active",
+    "createdAt": "2026-02-08T11:08:36.269Z",
+    "updatedAt": "2026-02-08T11:08:36.269Z"
+  },
+  {
+    "id": "RPT-002",
+    "reportName": "WSR",
+    "description": "Weekly Status Report",
+    "frequency": "weekly",
+    "expectedDeliveryDay": "Tuesday",
+    "expectedDeliveryTime": "10:00",
+    "category": "governance",
+    "owner": "Sanjeev/Harold",
+    "recipients": [
+      "leadership@lla.com"
+    ],
+    "status": "active",
+    "createdAt": "2026-02-08T11:08:36.269Z",
+    "updatedAt": "2026-02-08T11:08:48.247Z"
+  },
+  {
+    "id": "RPT-003",
+    "reportName": "MSR",
+    "description": "Monthly Status Report",
+    "frequency": "monthly",
+    "expectedDeliveryDay": "10",
+    "expectedDeliveryTime": "10:00",
+    "category": "governance",
+    "owner": "Sanjeev/Harold",
+    "recipients": [
+      "leadership@lla.com"
+    ],
+    "status": "active",
+    "createdAt": "2026-02-08T11:08:36.269Z",
+    "updatedAt": "2026-02-08T11:08:55.364Z"
+  },
+  {
+    "id": "RPT-004",
+    "reportName": "QBR",
+    "description": "Quarterly Business Report",
+    "frequency": "quarterly",
+    "expectedDeliveryDay": "15",
+    "expectedDeliveryTime": "14:00",
+    "category": "governance",
+    "owner": "Sanjeev/Harold",
+    "recipients": [
+      "leadership@lla.com"
+    ],
+    "status": "active",
+    "createdAt": "2026-02-08T11:08:36.269Z",
+    "updatedAt": "2026-02-08T11:09:00.171Z"
+  },
+  {
+    "id": "RPT-005",
+    "reportName": "Monthly SOX Revenue Report",
+    "description": "Monthly SOX Revenue - JNL Report",
+    "frequency": "monthly",
+    "expectedDeliveryDay": "5",
+    "expectedDeliveryTime": "12:00",
+    "category": "financial",
+    "owner": "Kapil Kaliyamoorthy",
+    "recipients": [
+      "finance@lla.com"
+    ],
+    "status": "active",
+    "createdAt": "2026-02-08T11:08:36.269Z",
+    "updatedAt": "2026-02-08T11:08:36.269Z"
+  },
+  {
+    "reportName": "RCS Revenue - DC",
+    "description": "RCS revenue report",
+    "frequency": "monthly",
+    "expectedDeliveryDay": "1",
+    "category": "operational",
+    "owner": "Billing Team",
+    "recipients": [],
+    "status": "active",
+    "id": "RPT-1770548964352-7878ghxjm",
+    "createdAt": "2026-02-08T11:09:24.352Z",
+    "updatedAt": "2026-02-08T11:09:24.352Z"
+  },
+  {
+    "reportName": "DC- JNL Feed file",
+    "description": "MOnthly JNL Feed file",
+    "frequency": "monthly",
+    "expectedDeliveryDay": "5",
+    "category": "financial",
+    "owner": "Billing Team",
+    "recipients": [],
+    "status": "active",
+    "id": "RPT-1770550401735-da8xoh8cy",
+    "createdAt": "2026-02-08T11:33:21.735Z",
+    "updatedAt": "2026-02-08T11:33:21.735Z"
+  }
+]

@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPI / SLA Reporting Tool — Executive Overview</title>
+  <style>
+    :root {
+      --bg: #eef2f9;
+      --bg-slide: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --line: #cbd5e1;
+      --accent: #5b21b6;
+      --accent-soft: #ede9fe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --header-bar: #1e1b4b;
+      --card-blue: linear-gradient(145deg, #f0f9ff 0%, #e0f2fe 55%, #dbeafe 100%);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 30px rgba(30, 27, 75, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+    }
+    #deck { height: 100vh; position: relative; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 0;
+      display: none;
+      flex-direction: column;
+      background: var(--bg-slide);
+      box-shadow: var(--shadow-sm);
+      animation: in 0.35s ease;
+    }
+    .slide.active { display: flex; }
+    @keyframes in {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .banner {
+      background: var(--header-bar);
+      color: #f8fafc;
+      padding: 0.5rem 2rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+    .banner span { opacity: 0.92; }
+    .slide-body {
+      flex: 1;
+      padding: 1.1rem 1.75rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .slide-body--wide {
+      padding-left: 1.35rem;
+      padding-right: 1.35rem;
+    }
+    .title-block h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--header-bar);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+    }
+    .title-block .sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+      max-width: none;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .kicker {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--teal);
+      margin-bottom: 0.4rem;
+    }
+    /* —— Slide 1: benefits —— */
+    .hero-title { font-size: 2.25rem; }
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem 1rem;
+      margin-top: 0.85rem;
+      flex: 1;
+      align-content: stretch;
+      min-height: 0;
+    }
+    .benefit {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      padding: 0.85rem 1rem 0.95rem;
+      background: var(--card-blue);
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      box-shadow: var(--shadow-sm);
+    }
+    .benefit--wide {
+      grid-column: 1 / -1;
+      align-items: center;
+      background: linear-gradient(145deg, #faf5ff 0%, #ede9fe 50%, #e9d5ff 100%);
+      border-color: #c4b5fd;
+    }
+    .check {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 2rem;
+      border-radius: 10px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.8);
+    }
+    .benefit-copy { min-width: 0; flex: 1; }
+    .benefit-title {
+      display: block;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--header-bar);
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .benefit-text {
+      font-size: 0.92rem;
+      color: #334155;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+    .hl {
+      font-weight: 800;
+      color: var(--text);
+    }
+    .hl-nowrap { white-space: nowrap; }
+    @supports not (text-wrap: pretty) {
+      .benefit-text { hyphens: manual; }
+    }
+    /* —— Slide 2: table —— */
+    .table-wrap {
+      margin-top: 0.55rem;
+      flex: 1;
+      min-height: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+    }
+    table.kpi {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.84rem;
+      table-layout: fixed;
+    }
+    table.kpi th {
+      position: sticky;
+      top: 0;
+      background: var(--header-bar);
+      color: #fff;
+      text-align: left;
+      padding: 0.55rem 0.65rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+    }
+    table.kpi td {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0.48rem 0.65rem;
+      vertical-align: top;
+      color: var(--text);
+      line-height: 1.38;
+      word-wrap: break-word;
+    }
+    table.kpi .col-num { width: 3.2rem; text-align: center; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    table.kpi .col-kpi { width: 19%; font-weight: 700; color: #1e293b; }
+    table.kpi .col-def { width: auto; }
+    table.kpi .col-sla { width: 11%; font-weight: 700; white-space: nowrap; }
+    table.kpi .col-dom { width: 13%; }
+    table.kpi tr:nth-child(even) td { background: #f8fafc; }
+    table.kpi tbody tr:hover td { background: #f1f5f9; }
+    .domain {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .d-infra { background: #dbeafe; color: #1e40af; }
+    .d-bill { background: #ffedd5; color: #9a3412; }
+    .d-rech { background: #dcfce7; color: #166534; }
+    .d-jnl { background: #ede9fe; color: #5b21b6; }
+    .d-ops { background: #e0e7ff; color: #3730a3; }
+    .d-inc { background: #fce7f3; color: #9d174d; }
+    .d-pcat { background: #d1fae5; color: #065f46; }
+    .d-gov { background: #e4e4e7; color: #3f3f46; }
+    /* —— Slide 3: architecture + flow —— */
+    .split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      flex: 1;
+      min-height: 0;
+      margin-top: 0.55rem;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1rem 1.15rem;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      box-shadow: var(--shadow-sm);
+    }
+    .panel h3 {
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 800;
+    }
+    .arch-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      align-items: stretch;
+      flex: 1;
+      justify-content: center;
+      padding: 0.35rem 0;
+    }
+    .arch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+    .abox {
+      padding: 0.65rem 1rem;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.35;
+      text-align: center;
+      border: 2px solid #a78bfa;
+      background: linear-gradient(180deg, #f5f3ff, #ede9fe);
+      color: #4c1d95;
+      box-shadow: var(--shadow-sm);
+      flex: 1 1 auto;
+      min-width: 140px;
+    }
+    .abox.db {
+      border-color: #2dd4bf;
+      background: linear-gradient(180deg, #f0fdfa, #ccfbf1);
+      color: #115e59;
+    }
+    .aarrow {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+    .panel-foot {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 0.65rem;
+      line-height: 1.45;
+      padding-top: 0.55rem;
+      border-top: 1px dashed var(--line);
+    }
+    .panel-foot strong { color: var(--text); font-weight: 800; }
+    .feat-list {
+      font-size: 0.84rem;
+      color: #334155;
+      line-height: 1.48;
+      margin-left: 1.05rem;
+      margin-bottom: 0.65rem;
+      font-weight: 500;
+    }
+    .feat-list li { margin-bottom: 0.35rem; }
+    /* Custom large flowchart (no Mermaid) */
+    .exec-flow-wrap {
+      flex: 1;
+      min-height: 240px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.5rem;
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border-radius: 14px;
+      border: 1px solid var(--line);
+    }
+    .exec-flow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      width: 100%;
+      max-width: 100%;
+    }
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .flow-node {
+      padding: 0.6rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #1e1b4b;
+      background: #fff;
+      border: 2px solid #c4b5fd;
+      box-shadow: var(--shadow-sm);
+    }
+    .flow-node--accent {
+      background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+    }
+    .flow-node--cyl {
+      border-radius: 999px;
+      padding: 0.55rem 1.1rem;
+      border-color: #14b8a6;
+      background: linear-gradient(135deg, #ccfbf1, #99f6e4);
+      color: #134e4a;
+    }
+    .flow-decision {
+      padding: 0.55rem 1.15rem;
+      background: linear-gradient(180deg, #fffbeb, #fef3c7);
+      border: 2px solid #f59e0b;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-align: center;
+      color: #78350f;
+      line-height: 1.25;
+      box-shadow: var(--shadow-sm);
+      max-width: 11rem;
+    }
+    .flow-arrow {
+      font-size: 1.35rem;
+      color: #94a3b8;
+      font-weight: 300;
+      line-height: 1;
+    }
+    .flow-label {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--teal);
+    }
+    /* —— Slide 4 —— */
+    .slide4-grid {
+      display: grid;
+      grid-template-rows: auto 1fr auto auto;
+      gap: 0.75rem;
+      flex: 1;
+      min-height: 0;
+      margin-top: 0.5rem;
+    }
+    .benefit-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+    }
+    .bmini {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1rem 1.1rem 1.1rem;
+      background: linear-gradient(165deg, #ffffff 0%, #f8fafc 100%);
+      box-shadow: var(--shadow-md);
+      border-top: 4px solid var(--accent);
+    }
+    .bmini:nth-child(2) { border-top-color: var(--teal); }
+    .bmini:nth-child(3) { border-top-color: #7c3aed; }
+    .bmini h4 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--header-bar);
+      margin-bottom: 0.45rem;
+      letter-spacing: -0.02em;
+    }
+    .bmini p {
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .road-wrap {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.65rem;
+      align-items: stretch;
+      min-height: 0;
+    }
+    .phase {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.85rem 0.95rem 1rem;
+      background: #fff;
+      border-top: 4px solid #6d28d9;
+      box-shadow: var(--shadow-sm);
+    }
+    .phase.p2 { border-top-color: var(--teal); }
+    .phase.p3 { border-top-color: #7c3aed; }
+    .phase .ph-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--header-bar);
+      letter-spacing: -0.02em;
+    }
+    .phase .ph-when {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0.3rem 0 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .phase ul {
+      font-size: 0.82rem;
+      color: #475569;
+      margin-left: 1rem;
+      line-height: 1.42;
+      font-weight: 500;
+    }
+    .phase li { margin-bottom: 0.3rem; }
+    .phase strong { color: var(--text); font-weight: 800; }
+    .vision-band {
+      border: 1px solid #c4b5fd;
+      border-radius: 14px;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(100deg, #faf5ff 0%, #eff6ff 50%, #ecfeff 100%);
+      box-shadow: var(--shadow-sm);
+    }
+    .ai-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+    }
+    .ai-label {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--header-bar);
+      margin-right: 0.25rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+    .ai-chip {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.7rem;
+      border-radius: 999px;
+      background: #fff;
+      border: 2px solid #a5b4fc;
+      color: #312e81;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+    .vision-foot {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.45rem;
+      line-height: 1.45;
+      font-weight: 500;
+    }
+    .tl-bar {
+      margin-top: 0.55rem;
+      display: flex;
+      align-items: stretch;
+      gap: 4px;
+      font-size: 0.72rem;
+    }
+    .tl-seg {
+      flex: 1;
+      text-align: center;
+      padding: 0.5rem 0.35rem;
+      border-radius: 10px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .tl-seg.s1 { background: linear-gradient(90deg, #4c1d95, #6d28d9); }
+    .tl-seg.s2 { background: linear-gradient(90deg, #0d9488, #14b8a6); }
+    .tl-seg.s3 { background: linear-gradient(90deg, #7c3aed, #a78bfa); }
+    .tl-cap { display: block; font-size: 0.65rem; font-weight: 600; opacity: 0.95; margin-top: 0.2rem; }
+    .challenge-note {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+      margin-top: 0.35rem;
+      padding: 0.75rem 1rem;
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      border-left: 5px solid #d97706;
+      border-radius: 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .challenge-note .cn-icon {
+      flex-shrink: 0;
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 10px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      border: 1px solid #fbbf24;
+    }
+    .challenge-note .cn-body { min-width: 0; }
+    .challenge-note .cn-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #b45309;
+      margin-bottom: 0.25rem;
+    }
+    .challenge-note .cn-text {
+      font-size: 0.82rem;
+      color: #78350f;
+      line-height: 1.45;
+      font-weight: 600;
+    }
+    .nav {
+      position: fixed;
+      bottom: 0.75rem;
+      right: 1.25rem;
+      font-size: 0.68rem;
+      color: var(--muted);
+      z-index: 10;
+    }
+    .num {
+      position: fixed;
+      bottom: 0.75rem;
+      left: 1.25rem;
+      font-size: 0.68rem;
+      color: var(--muted);
+      z-index: 10;
+    }
+    @media print {
+      body { overflow: visible; }
+      .slide {
+        position: relative;
+        display: flex !important;
+        page-break-after: always;
+        min-height: 100vh;
+      }
+      .nav, .num { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="deck">
+    <!-- Slide 1 -->
+    <section class="slide active" data-i="0">
+      <div class="banner">
+        <span>Amdocs · LLA Managed Services · Digital COE Gen AI Team</span>
+        <span>KPI / SLA Reporting Tool · Cursor-Accelerated Delivery · March 2026</span>
+      </div>
+      <div class="slide-body">
+        <div class="title-block">
+          <p class="kicker">Executive overview</p>
+          <h1 class="hero-title">KPI / SLA Governance Tool</h1>
+          <p class="sub">Single pane of glass for SLA and KPI performance — Fed from production data, views for MGS, Customer business and Leadership consumption.</p>
+        </div>
+        <p class="kicker" style="margin-top:0.75rem;">Benefits of the tool</p>
+        <div class="benefits-grid">
+          <div class="benefit">
+            <div class="check">✓</div>
+            <div class="benefit-copy">
+              <span class="benefit-title">Time savings</span>
+              <p class="benefit-text">Eliminates roughly <span class="hl hl-nowrap">10–12 hours per week</span> of manual Excel and PowerPoint consolidation.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="check">✓</div>
+            <div class="benefit-copy">
+              <span class="benefit-title">Near real-time view</span>
+              <p class="benefit-text">Daily SLA/KPI tracking from <span class="hl">production databases</span>, without batch spreadsheet refresh.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="check">✓</div>
+            <div class="benefit-copy">
+              <span class="benefit-title">Single source of truth</span>
+              <p class="benefit-text">One governed dataset: <span class="hl">no reconciliation wars</span> and <span class="hl">no version drift</span> across teams.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="check">✓</div>
+            <div class="benefit-copy">
+              <span class="benefit-title">Automated calculation</span>
+              <p class="benefit-text">SLA/KPI values recalc <span class="hl">automatically</span> as operational data changes.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="check">✓</div>
+            <div class="benefit-copy">
+              <span class="benefit-title">Executive-ready reports</span>
+              <p class="benefit-text">Steering-ready outputs: <span class="hl">HD charts</span>, <span class="hl">CSV export</span>, <span class="hl">print/PDF</span>.</p>
+            </div>
+          </div>
+          <div class="benefit">
+            <div class="check">✓</div>
+            <div class="benefit-copy">
+              <span class="benefit-title">Proactive signals</span>
+              <p class="benefit-text"><span class="hl">Color-coded</span> indicators surface KPIs that need attention before SLA breach.</p>
+            </div>
+          </div>
+          <div class="benefit benefit--wide">
+            <div class="check">✓</div>
+            <div class="benefit-copy">
+              <span class="benefit-title">Scalable by design</span>
+              <p class="benefit-text">Modular architecture: add <span class="hl">new KPIs, markets, or business units</span> without rebuilding the platform.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide" data-i="1">
+      <div class="banner">
+        <span>Amdocs · LLA Managed Services · Digital COE Gen AI Team</span>
+        <span>KPI / SLA Reporting Tool · Confidential</span>
+      </div>
+      <div class="slide-body slide-body--wide">
+        <div class="title-block">
+          <p class="kicker">Overview of the tool</p>
+          <h1>KPIs tracked — definitions, targets &amp; domains</h1>
+          <p class="sub">Twelve governed metrics across infrastructure, billing, operations, incidents, PCAT/Limeware, and governance.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="kpi">
+            <thead>
+              <tr>
+                <th class="col-num">#</th>
+                <th class="col-kpi">KPI</th>
+                <th class="col-def">Definition (summary)</th>
+                <th class="col-sla">SLA target</th>
+                <th class="col-dom">Domain</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="col-num">1</td>
+                <td class="col-kpi">System Availability (App &amp; Infra)</td>
+                <td class="col-def">Application and infrastructure uptime and availability against agreed service windows.</td>
+                <td class="col-sla">99.5%</td>
+                <td class="col-dom"><span class="domain d-infra">Infrastructure</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">2</td>
+                <td class="col-kpi">Payment Success Rate</td>
+                <td class="col-def">Share of payment transactions completed successfully versus attempted (e.g. CBOL and aligned channels).</td>
+                <td class="col-sla">99.5%</td>
+                <td class="col-dom"><span class="domain d-bill">Billing</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">3</td>
+                <td class="col-kpi">Order Fallout Rate</td>
+                <td class="col-def">Proportion of orders in pending or fallout states; target is minimal backlog versus throughput.</td>
+                <td class="col-sla">&lt; 1%</td>
+                <td class="col-dom"><span class="domain d-ops">Operations</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">4</td>
+                <td class="col-kpi">Bill Cycle (M20-DC / M01-ANU)</td>
+                <td class="col-def">Timely invoice generation and cycle completion for defined markets after approvals.</td>
+                <td class="col-sla">100%</td>
+                <td class="col-dom"><span class="domain d-bill">Billing</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">5</td>
+                <td class="col-kpi">Correct Invoices</td>
+                <td class="col-def">Accuracy and quality of invoices issued (correct first time and correction rate as defined).</td>
+                <td class="col-sla">93%</td>
+                <td class="col-dom"><span class="domain d-bill">Billing</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">6</td>
+                <td class="col-kpi">Recharges Processing (CBOL &amp; Others)</td>
+                <td class="col-def">Successful recharge processing across CBOL and other prepaid top-up paths.</td>
+                <td class="col-sla">99.5%</td>
+                <td class="col-dom"><span class="domain d-rech">Recharges</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">7</td>
+                <td class="col-kpi">Journals Delivery (Feed/DB Reconciliation)</td>
+                <td class="col-def">Alignment of journal feed files with database postings and revenue recognition checks.</td>
+                <td class="col-sla">100%</td>
+                <td class="col-dom"><span class="domain d-jnl">JNL / Revenue</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">8</td>
+                <td class="col-kpi">Preliminary RCA Delivery</td>
+                <td class="col-def">Initial root-cause analysis delivered within the contractual clock for in-scope severities.</td>
+                <td class="col-sla">24 hours</td>
+                <td class="col-dom"><span class="domain d-inc">Incident</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">9</td>
+                <td class="col-kpi">Final RCA Delivery</td>
+                <td class="col-def">Final RCA documentation completed within the agreed business-day window.</td>
+                <td class="col-sla">7 business days</td>
+                <td class="col-dom"><span class="domain d-inc">Incident</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">10</td>
+                <td class="col-kpi">Incident Escalation on Time</td>
+                <td class="col-def">NOC and operations escalation completed within the agreed time from alert (target &lt; 60 minutes).</td>
+                <td class="col-sla">&lt; 60 mins</td>
+                <td class="col-dom"><span class="domain d-inc">Incident</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">11</td>
+                <td class="col-kpi">App Config Management (PCAT)</td>
+                <td class="col-def">Configuration delivery quality and turnaround for PCAT and application configuration requests.</td>
+                <td class="col-sla">90%</td>
+                <td class="col-dom"><span class="domain d-pcat">PCAT / Limeware</span></td>
+              </tr>
+              <tr>
+                <td class="col-num">12</td>
+                <td class="col-kpi">Governance — Reporting &amp; Meetings</td>
+                <td class="col-def">Scheduled governance reports and forums executed on the planned day per the cadence.</td>
+                <td class="col-sla">100%</td>
+                <td class="col-dom"><span class="domain d-gov">Governance</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide" data-i="2">
+      <div class="banner">
+        <span>Amdocs · LLA Managed Services · Digital COE Gen AI Team</span>
+        <span>KPI / SLA Reporting Tool · Architecture</span>
+      </div>
+      <div class="slide-body">
+        <div class="title-block">
+          <p class="kicker">Architecture &amp; functionality</p>
+          <h1>Modular design, clear data path, leadership-ready outputs</h1>
+          <p class="sub">Next.js with dedicated API routes, reusable data-access modules, and optional JSON-backed workflows — scalable to new KPIs and markets.</p>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <h3>Architecture &amp; data flow</h3>
+            <div class="arch-flow">
+              <div class="arch-row">
+                <span class="abox" style="flex:1 1 100%; max-width:none;">Browser UI — Dashboard, KPI pages, Reports, Analytics</span>
+              </div>
+              <div class="aarrow">▼ HTTPS · JSON</div>
+              <div class="arch-row">
+                <span class="abox">Next.js API routes</span>
+                <span class="abox">Auth &amp; session (as deployed)</span>
+              </div>
+              <div class="aarrow">▼</div>
+              <div class="arch-row">
+                <span class="abox">Query layer (lib/db)</span>
+                <span class="abox">KPI definitions · shared types</span>
+              </div>
+              <div class="aarrow">▼</div>
+              <div class="arch-row">
+                <span class="abox db">Oracle production (e.g. CUST, CTLG)</span>
+                <span class="abox db">JSON stores — RCA, governance (where used)</span>
+              </div>
+            </div>
+            <p class="panel-foot"><strong>Modularity:</strong> add a query module, route, and page per new KPI. <strong>Scale-out:</strong> a replication or reporting tier can absorb read load in Phase 2.</p>
+          </div>
+          <div class="panel">
+            <h3>Key features (high level)</h3>
+            <ul class="feat-list">
+              <li>Executive dashboard with weighted portfolio view and category filters</li>
+              <li>Per-KPI drill-down with trends, tables, and thresholds</li>
+              <li>Reports: weekly executive, executive summary (editable, presentation mode), monthly performance, fallout, pending orders, markets, bill cycle</li>
+              <li>Exports: HD chart capture, CSV, print/PDF for management packs</li>
+              <li>Definitions catalog aligned to customer SLA language</li>
+            </ul>
+            <div class="exec-flow-wrap">
+              <div class="exec-flow">
+                <div class="flow-row">
+                  <span class="flow-node flow-node--accent">User</span>
+                  <span class="flow-arrow">→</span>
+                  <span class="flow-node">Dashboard / KPI</span>
+                </div>
+                <div class="flow-arrow" style="font-size:1.5rem;">↓</div>
+                <div class="flow-decision">Detail or report?</div>
+                <div class="flow-row" style="align-items:flex-start; justify-content:center; gap:1.25rem;">
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:0.25rem;">
+                    <span class="flow-label">Detail</span>
+                    <span class="flow-arrow">↓</span>
+                    <span class="flow-node">KPI workspace</span>
+                  </div>
+                  <div style="display:flex; flex-direction:column; align-items:center; gap:0.25rem;">
+                    <span class="flow-label">Report</span>
+                    <span class="flow-arrow">↓</span>
+                    <span class="flow-node">Reports module</span>
+                  </div>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-row">
+                  <span class="flow-node flow-node--accent">API + database access</span>
+                </div>
+                <div class="flow-arrow">↓</div>
+                <div class="flow-row">
+                  <span class="flow-node flow-node--cyl">Production data</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide" data-i="3">
+      <div class="banner">
+        <span>Amdocs · LLA Managed Services · Digital COE Gen AI Team</span>
+        <span>KPI / SLA Reporting Tool · Roadmap &amp; vision</span>
+      </div>
+      <div class="slide-body">
+        <div class="title-block">
+          <p class="kicker">Impact · roadmap · future vision</p>
+          <h1>SLA/KPI benefits, phased rollout, and AI horizon</h1>
+          <p class="sub">Connect operational metrics to outcomes; scale deliberately; then layer intelligence.</p>
+        </div>
+        <div class="slide4-grid">
+          <div class="benefit-row">
+            <div class="bmini">
+              <h4>Efficiency</h4>
+              <p>About 10–12 hours per week back in the team; faster data-to-decision cycles; far less manual reconciliation.</p>
+            </div>
+            <div class="bmini">
+              <h4>Compliance</h4>
+              <p>Documented targets and definitions, audit-friendly exports, and one consistent SLA status language.</p>
+            </div>
+            <div class="bmini">
+              <h4>Customer satisfaction</h4>
+              <p>Earlier visibility on billing, payments, and incident discipline — fewer surprises in customer QBRs.</p>
+            </div>
+          </div>
+          <div class="road-wrap">
+            <div class="phase p1">
+              <div class="ph-title">Phase 1 — Complete</div>
+              <div class="ph-when">Stakeholder validation</div>
+              <ul>
+                <li>Demo delivered to <strong>Customer</strong></li>
+                <li>Review with <strong>Optima Management</strong></li>
+                <li>Enablement for <strong>Optima MGS Team</strong></li>
+              </ul>
+            </div>
+            <div class="phase p2">
+              <div class="ph-title">Phase 2 — Scale</div>
+              <div class="ph-when">Q2'2026 · Dependency: LLA approvals and HW</div>
+              <ul>
+                <li>Extend to <strong>other Optima MGS accounts</strong></li>
+                <li><strong>Replication server requirements</strong> (non-PROD reporting tier in place of direct PROD consumption)</li>
+                <li><strong>Effort and cost estimate</strong> — infrastructure, storage, CPU, licenses, and related run costs</li>
+              </ul>
+            </div>
+            <div class="phase p3">
+              <div class="ph-title">Phase 3 — Broaden &amp; innovate</div>
+              <div class="ph-when">Q3'2026</div>
+              <ul>
+                <li><strong>Feasibility</strong> of extending access to <strong>business users</strong> (governed self-service)</li>
+                <li>Explore <strong>longer-term AI enhancements</strong> after replication server implementation</li>
+                <li><strong>🔍 Pattern Detection:</strong> identifies recurring trends in customer and operational data (e.g. repeated payment failures, order delays, recharge channel issues) so teams can act early with proactive fixes.</li>
+                <li><strong>⚠️ Anomaly Detection:</strong> flags unusual deviations (e.g. spikes in failed transactions, abnormal payment delays, irregular usage) to raise early alerts for system issues, fraud, or customer dissatisfaction.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="vision-band">
+            <div class="ai-row">
+              <span class="ai-label">Future vision</span>
+              <span class="ai-chip">Recurring payment failure detection</span>
+              <span class="ai-chip">Recharge channel performance</span>
+              <span class="ai-chip">Cross-KPI anomaly radar</span>
+              <span class="ai-chip">Guided root-cause hints</span>
+            </div>
+            <p class="vision-foot">Roadmap baseline: <strong>Phase 2 targets Q2'2026</strong> for account rollout and replication-server setup, subject to <strong>LLA approvals and hardware readiness</strong>; <strong>Phase 3 starts Q3'2026</strong> with broader access feasibility and AI-led pattern and anomaly capabilities.</p>
+            <div class="tl-bar" aria-hidden="true">
+              <div class="tl-seg s1">Phase 1<span class="tl-cap">Q1 2026 · done</span></div>
+              <div class="tl-seg s2">Phase 2<span class="tl-cap">Q2'2026 · scale + replication</span></div>
+              <div class="tl-seg s3">Phase 3<span class="tl-cap">Q3'2026 · broaden + AI</span></div>
+            </div>
+          </div>
+          <div class="challenge-note">
+            <div class="cn-icon" aria-hidden="true">⚠</div>
+            <div class="cn-body">
+              <div class="cn-label">Note — challenge (controlled access)</div>
+              <p class="cn-text">The solution currently runs against the <strong>production database</strong> within a <strong>strictly monitored and controlled environment</strong>, preserving stability and <strong>preventing impact on production performance</strong>. Replication / dedicated reporting infrastructure in Phase 2 addresses this constraint.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="num"><span id="cur">1</span> / <span id="tot">4</span></div>
+  <div class="nav">← → Space · Home / End · Print to PDF</div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll("#deck .slide"));
+    let idx = 0;
+    const cur = document.getElementById("cur");
+    const tot = document.getElementById("tot");
+    tot.textContent = String(slides.length);
+
+    function show(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, j) => s.classList.toggle("active", j === idx));
+      cur.textContent = String(idx + 1);
+    }
+
+    show(0);
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " " || e.key === "PageDown") {
+        e.preventDefault();
+        show(idx + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "PageUp") {
+        e.preventDefault();
+        show(idx - 1);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        show(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        show(slides.length - 1);
+      }
+    });
+  </script>
+
+<style>
+  .slide { animation:none !important; opacity:1 !important; }
+  .slide.active { display:flex !important; opacity:1 !important; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+  .title-block h1 { font-size: 2.35rem !important; }
+  .hero-title { font-size: 2.55rem !important; }
+  .title-block .sub { font-size: 1.16rem !important; line-height: 1.55 !important; }
+  .kicker { font-size: 0.82rem !important; }
+  .benefit-title { font-size: 1.08rem !important; }
+  .benefit-text { font-size: 1rem !important; line-height: 1.5 !important; }
+  table.kpi { font-size: 0.9rem !important; }
+  table.kpi th { font-size: 0.84rem !important; }
+  table.kpi td { font-size: 0.9rem !important; line-height: 1.42 !important; }
+  .panel h3 { font-size: 0.9rem !important; }
+  .feat-list { font-size: 0.9rem !important; line-height: 1.52 !important; }
+  .flow-node { font-size: 0.95rem !important; }
+  .flow-decision { font-size: 0.84rem !important; }
+  .bmini h4 { font-size: 1.25rem !important; }
+  .bmini p, .phase ul, .vision-foot, .cn-text { font-size: 0.92rem !important; line-height: 1.5 !important; }
+</style>
+
+<script>window.addEventListener('load',()=>setTimeout(()=>{ if (typeof show==='function') show(0); },300));</script>
+</body>
+</html>

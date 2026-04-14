@@ -1,0 +1,17 @@
+[
+  {
+    "id": "RCA-1773911441447-mayp7kg4d",
+    "issueId": "INC1234556",
+    "summary": "SAMPLE SUMMARY",
+    "severity": "S1",
+    "businessUnit": "DC",
+    "issueDateTime": "2026-03-19T09:10:00.000Z",
+    "rcaDeliveryDateTime": "2026-03-20T09:10:00.000Z",
+    "targetDeliveryDate": "2026-03-20T18:29:59.999Z",
+    "hoursToDeliver": 24,
+    "slaStatus": "met",
+    "notes": "",
+    "createdAt": "2026-03-19T03:40:41.000Z",
+    "updatedAt": "2026-03-18T23:40:58.307Z"
+  }
+]
